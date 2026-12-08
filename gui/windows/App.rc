@@ -1,0 +1,61 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+1 RT_MANIFEST "app.manifest"
+ID_APP ICON "SitemapBot.ico"
+
+ID_WINDOW DIALOGEX 0,0,399,306
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Sitemap Bot"
+FONT 10, "Segoe UI", 400, 0, 1
+BEGIN
+    GROUPBOX "Daftar domain", -1, 9,6,381,118
+    AUTORADIOBUTTON "&Ketik domain", ID_TYPED, 19,19,82,12, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Berkas teks", ID_FILE, 116,19,88,12
+    EDITTEXT ID_EDITOR, 19,36,360,65, WS_GROUP | ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Satu domain per baris, misalnya example.com.", ID_HINT, 19,106,355,10, SS_NOPREFIX
+    PUSHBUTTON "&Pilih berkas…", ID_PICK_FILE, 19,36,81,17
+    LTEXT "Belum ada berkas yang dipilih.", ID_FILE_NAME, 19,61,357,36, SS_NOPREFIX | SS_PATHELLIPSIS
+    GROUPBOX "Pengaturan", -1, 9,129,381,77
+    LTEXT "&Folder hasil", -1, 19,145,60,11
+    EDITTEXT ID_OUTPUT, 79,141,242,16, ES_AUTOHSCROLL
+    PUSHBUTTON "&Ubah…", ID_PICK_OUTPUT, 327,141,51,17
+    LTEXT "Domain &paralel", -1, 19,179,72,11
+    COMBOBOX ID_WORKERS, 91,175,41,88, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Pro&xy (opsional)", -1, 146,179,78,11
+    EDITTEXT ID_PROXY, 225,175,153,16, ES_PASSWORD | ES_AUTOHSCROLL
+    AUTOCHECKBOX "Abaikan &robots.txt", ID_IGNORE_ROBOTS, 19,194,150,10
+    LTEXT "Siap", ID_STATUS, 11,221,198,13, SS_NOPREFIX
+    PUSHBUTTON "&Hentikan", ID_STOP, 221,214,64,19
+    DEFPUSHBUTTON "&Mulai pemindaian", ID_START, 291,214,98,19
+    CONTROL "", ID_PROGRESS, PROGRESS_CLASS, WS_BORDER, 10,238,379,8
+    LTEXT "Masukkan daftar domain untuk memulai.", ID_DETAIL, 11,252,377,21, SS_NOPREFIX
+    PUSHBUTTON "Buka &sitemap", ID_MAPS, 10,279,78,18
+    PUSHBUTTON "Buka daftar &URL", ID_URLS, 94,279,87,18
+    PUSHBUTTON "Lihat k&esalahan", ID_ERRORS, 187,279,83,18
+    PUSHBUTTON "Buka f&older hasil", ID_FOLDER, 294,279,95,18
+END
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Sitemap Bot\0"
+            VALUE "ProductName", "Sitemap Bot\0"
+            VALUE "FileVersion", "1.1.0\0"
+            VALUE "ProductVersion", "1.1.0\0"
+            VALUE "OriginalFilename", "Sitemap Bot.exe\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+/target/
+/hasil-sitemap/
+/dist/*
+!/dist/sitemap-bot-*-macos-universal.pkg
+!/dist/sitemap-bot-*-macos-universal.zip
+!/dist/sitemap-bot-*-macos-universal.sha256
+!/dist/sitemap-bot-*-windows-x64-setup.exe
+!/dist/sitemap-bot-*-windows-x64.zip
+!/dist/sitemap-bot-*-windows-x64.sha256
+
+# macOS AppleDouble metadata
+._*
